@@ -1,0 +1,43 @@
+[
+  {
+    "description": "Upload PDF report and project ZIP to BREO before the deadline",
+    "title": "Submit Final Report",
+    "priority": "HIGH",
+    "deadline": "2026-05-19",
+    "status": "COMPLETED",
+    "tags": [
+      "uni",
+      "urgent"
+    ]
+  },
+  {
+    "description": "Hoover, wipe surfaces and clean the bathroom",
+    "title": "Clear the Flat",
+    "priority": "MEDIUM",
+    "deadline": "2026-05-23",
+    "status": "TO_DO",
+    "tags": ["home"]
+  },
+  {
+    "description": "Milk, bread, eggs, butter, coffee",
+    "title": "Buy Groceries",
+    "priority": "LOW",
+    "deadline": "2026-05-26",
+    "status": "COMPLETED",
+    "tags": [
+      "home",
+      "errands"
+    ]
+  },
+  {
+    "description": "Monthly phone bill \u2014 log in to provider website and pay online",
+    "title": "Pay Phone Bill",
+    "priority": "HIGH",
+    "deadline": "2026-05-16",
+    "status": "TO_DO",
+    "tags": [
+      "bills",
+      "urgent"
+    ]
+  }
+]

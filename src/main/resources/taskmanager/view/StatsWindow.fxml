@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="taskmanager.controller.StatsWindowController"
+      spacing="14" style="-fx-background-color: #f4f6f8; -fx-padding: 24;" minWidth="320">
+
+    <Label text="📊 Statistics"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Separator/>
+
+    <!-- Completion rate -->
+    <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, #ccc, 4, 0, 0, 1);">
+        <Label text="Completion Rate" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+        <Label fx:id="completionLabel" text="—"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+    </VBox>
+
+    <!-- Average age -->
+    <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, #ccc, 4, 0, 0, 1);">
+        <Label text="Average Age (days from deadline)" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+        <Label fx:id="avgAgeLabel" text="—"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2980b9;"/>
+    </VBox>
+
+    <!-- Overdue -->
+    <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, #ccc, 4, 0, 0, 1);">
+        <Label text="Overdue Tasks" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+        <Label fx:id="overdueLabel" text="—"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #c0392b;"/>
+    </VBox>
+
+    <!-- By status -->
+    <VBox style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, #ccc, 4, 0, 0, 1);" spacing="6">
+        <Label text="Tasks by Status" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+        <HBox spacing="10">
+            <Label text="To Do:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="todoLabel" text="—"/>
+        </HBox>
+        <HBox spacing="10">
+            <Label text="In Progress:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="inProgressLabel" text="—"/>
+        </HBox>
+        <HBox spacing="10">
+            <Label text="Completed:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="completedLabel" text="—"/>
+        </HBox>
+    </VBox>
+
+
+</VBox>

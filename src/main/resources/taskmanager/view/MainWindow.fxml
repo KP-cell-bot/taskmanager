@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="taskmanager.controller.MainController"
+            style="-fx-background-color: #f4f6f8;">
+
+    <!-- TOP TOOLBAR -->
+    <top>
+        <VBox>
+            <Label text="Task Manager"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 14 18 4 18; -fx-text-fill: #2c3e50;"/>
+            <ToolBar style="-fx-background-color: #2c3e50; -fx-padding: 8 12;">
+                <Button text="+ Add Task"   onAction="#openAddTaskWindow"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 14; -fx-background-radius: 4;"/>
+                <Button text="✎ Edit"       onAction="#editSelectedTask"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-padding: 6 14; -fx-background-radius: 4;"/>
+                <Button text="✕ Delete"     onAction="#deleteSelectedTask"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-padding: 6 14; -fx-background-radius: 4;"/>
+                <Separator style="-fx-background-color: #7f8c8d;"/>
+                <Label text="Filter:"       style="-fx-text-fill: white; -fx-padding: 0 4;"/>
+                <ChoiceBox fx:id="filterChoice" prefWidth="140"/>
+                <Button text="Apply"        onAction="#applyFilter"
+                        style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-padding: 6 14; -fx-background-radius: 4;"/>
+                <Separator style="-fx-background-color: #7f8c8d;"/>
+                <Button text="📊 Statistics" onAction="#openStatsWindow"
+                        style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-padding: 6 14; -fx-background-radius: 4;"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- CENTRE TABLE -->
+    <center>
+        <TableView fx:id="taskTable"
+                   style="-fx-background-color: white;"
+                   BorderPane.alignment="CENTER">
+            <padding><Insets top="10" right="16" bottom="0" left="16"/></padding>
+            <columns>
+                <TableColumn fx:id="colTitle"    text="Title"    prefWidth="240"/>
+                <TableColumn fx:id="colPriority" text="Priority" prefWidth="100"/>
+                <TableColumn fx:id="colStatus"   text="Status"   prefWidth="120"/>
+                <TableColumn fx:id="colDeadline" text="Deadline" prefWidth="120"/>
+            </columns>
+            <placeholder>
+                <Label text="No tasks yet — click '+ Add Task' to get started."
+                       style="-fx-text-fill: #7f8c8d;"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+    <!-- BOTTOM STATUS BAR -->
+    <bottom>
+        <HBox style="-fx-background-color: #ecf0f1; -fx-padding: 6 16;">
+            <Label fx:id="statusBar" text="Total: 0  |  Completed: 0  |  Overdue: 0"
+                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

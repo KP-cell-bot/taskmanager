@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="taskmanager.controller.TaskWindowController"
+      spacing="10" style="-fx-background-color: #f4f6f8; -fx-padding: 20;">
+
+    <Label text="Task Details"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Separator/>
+
+    <Label text="Title *" style="-fx-font-weight: bold;"/>
+    <TextField fx:id="titleField" promptText="Enter task title"/>
+
+    <Label text="Description" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="descField" prefRowCount="3" promptText="Optional description" wrapText="true"/>
+
+    <HBox spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Priority *" style="-fx-font-weight: bold;"/>
+            <ChoiceBox fx:id="priorityChoice" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Status *" style="-fx-font-weight: bold;"/>
+            <ChoiceBox fx:id="statusChoice" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Deadline *" style="-fx-font-weight: bold;"/>
+    <DatePicker fx:id="deadlinePicker" maxWidth="Infinity"/>
+
+    <Label text="Tags (comma-separated)" style="-fx-font-weight: bold;"/>
+    <TextField fx:id="tagsField" promptText="e.g. work, urgent, study"/>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #c0392b; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel"    onAction="#cancel"
+                style="-fx-padding: 7 18; -fx-background-radius: 4;"/>
+        <Button text="Save Task" onAction="#saveTask"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 18; -fx-background-radius: 4;"/>
+    </HBox>
+
+</VBox>
